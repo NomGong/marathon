@@ -92,6 +92,16 @@ public bool IsRespawning { get; set; } = false;
         // player
         private float _speed;
         private float _animationBlend;
+
+        public float HorizontalSpeed
+        {
+            get
+            {
+                if (_controller == null) return 0f;
+                return new Vector3(_controller.velocity.x, 0f, _controller.velocity.z).magnitude;
+            }
+        }
+
         private float _targetRotation = 0.0f;
         private float _rotationVelocity;
         private float _verticalVelocity;
